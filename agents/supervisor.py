@@ -33,6 +33,21 @@ def supervisor_router(state: ResearchState):
     """
     task_status = state["task_status"]
 
+    # Stop the workflow if any specialist has failed.
+    failed_tasks = [
+        task for task, status in task_status.items()
+        if status == "failed"
+    ]
+
+    if failed_tasks:
+        return {
+            "next_agent": "end",
+            "workflow_status": "failed",
+            "error_log": state["error_log"] + [
+                f"Workflow stopped because these tasks failed: {failed_tasks}"
+            ],
+        }
+
     if state["iteration_count"] >= 10:
         return {
             "next_agent": "end",
