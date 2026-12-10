@@ -3,7 +3,7 @@ from agents.graph import run_research_workflow
 
 
 def test_full_workflow():
-    topic = "Electric Vehicle Market in India"
+    topic = "poultry farming Market in India"
 
     print("\n========== STARTING MULTI-AGENT WORKFLOW ==========")
     print(f"Research Topic: {topic}")

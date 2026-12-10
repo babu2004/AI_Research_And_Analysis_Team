@@ -59,7 +59,7 @@ def test_report_agent():
                         }
                     ],
                 }
-            ],
+            ], 
             "challenges": [
                 {
                     "insight": "Charging infrastructure limitations.",
